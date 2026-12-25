@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palet utama */
+  --color-navy: #142143;
+  --color-gold: #ffaf00;
+  --color-line: #e4e4e4;
+  --color-azure: #1a5d94;
+
+  /* Turunan palet */
+  --color-navy-deep: #0d1630;
+  --color-azure-deep: #134a78;
+  --color-gold-soft: #fff3d6;
+  --color-gold-hover: #ffc03d;
+  --color-ice: #dce7f1;
+  --color-ice-soft: #eff4f9;
+  --color-ice-line: #c5d8e8;
+  --color-canvas: #f6f7fa;
+  --color-panel: #f1f3f7;
+  --color-line-soft: #ecedf1;
+
+  /* Teks dan status */
+  --color-ink: #1b2236;
+  --color-muted: #56607a;
+  --color-faint: #9aa3b5;
+  --color-warn: #b45309;
+  --color-danger: #b91c1c;
+
+  --shadow-card: 0 1px 2px rgb(20 33 67 / 0.04), 0 6px 20px rgb(20 33 67 / 0.05);
+  --shadow-float: 0 24px 60px rgb(13 22 48 / 0.35);
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-azure);
+  }
+}
+
+input:not([type='checkbox']):not([type='file']):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-azure);
+  box-shadow: 0 0 0 3px rgb(26 93 148 / 0.16);
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes savira-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: savira-fade-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3%) rotate(-1.2deg); }
+}
+
+@keyframes mascot-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.86); opacity: 0.6; }
+}
+
+.mascot-float {
+  animation: mascot-float 4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.mascot-shadow {
+  animation: mascot-shadow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float,
+  .mascot-shadow {
+    animation: none;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

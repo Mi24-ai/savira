@@ -1,0 +1,6 @@
+{
+  "name": "ECOSYNK",
+  "description": "AI-Based Resource Optimization Platform untuk membantu UMKM dan perusahaan memantau, memprediksi, dan mengoptimalkan konsumsi energi, air, serta bahan baku secara berkelanjutan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
