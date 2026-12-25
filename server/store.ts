@@ -161,8 +161,19 @@ export function saveStore(store: StoreData): void {
   if (!tmpPath.startsWith(DATA_DIR + path.sep)) {
     throw new Error('Invalid temp store path');
   }
-  fs.writeFileSync(tmpPath, JSON.stringify(store, null, 2), 'utf8');
-  fs.renameSync(tmpPath, STORE_PATH);
+  const json = JSON.stringify(store, null, 2);
+  try {
+    fs.writeFileSync(tmpPath, json, 'utf8');
+    fs.renameSync(tmpPath, STORE_PATH);
+  } catch (renameErr) {
+    // Di Windows, OneDrive atau antivirus bisa mengunci file sehingga rename gagal (EPERM/EBUSY).
+    try {
+      fs.writeFileSync(STORE_PATH, json, 'utf8');
+      fs.rmSync(tmpPath, { force: true });
+    } catch {
+      console.error('[SAVIRA] Data belum tersimpan ke disk, hanya ada di memori:', renameErr);
+    }
+  }
 }
 
 export function toPublicUser(u: StoredUser): UserProfile {

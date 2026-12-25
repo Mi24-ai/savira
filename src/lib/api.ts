@@ -38,10 +38,20 @@ async function apiFetch<T>(url: string, options: RequestInit = {}): Promise<T> {
     headers.Authorization = `Bearer ${inMemoryToken}`;
   }
 
-  const res = await fetch(url, {
-    ...options,
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      ...options,
+      headers,
+    });
+  } catch {
+    const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    throw new Error(
+      isLocal
+        ? 'Server tidak merespons. Jalankan "npm run dev" di terminal, lalu coba lagi.'
+        : 'Server tidak merespons. Periksa koneksi internet, lalu coba lagi.'
+    );
+  }
 
   let data: unknown = null;
   try {

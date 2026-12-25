@@ -73,6 +73,7 @@ export default function App() {
   const [reports, setReports] = useState<ReportRecord[]>([]);
 
   const [demoLoading, setDemoLoading] = useState(false);
+  const [demoError, setDemoError] = useState<string | null>(null);
   const [loadingWorkspace, setLoadingWorkspace] = useState(false);
   const [workspaceError, setWorkspaceError] = useState<string | null>(null);
 
@@ -113,11 +114,12 @@ export default function App() {
 
   const handleExploreDemo = useCallback(async () => {
     setDemoLoading(true);
+    setDemoError(null);
     try {
       const session = await api.startDemo();
       await handleAuthenticated(session);
     } catch (err) {
-      setWorkspaceError(err instanceof Error ? err.message : 'Gagal membuka mode demo.');
+      setDemoError(err instanceof Error ? err.message : 'Gagal membuka mode demo.');
     } finally {
       setDemoLoading(false);
     }
@@ -161,6 +163,8 @@ export default function App() {
         }}
         onExploreDemo={() => void handleExploreDemo()}
         demoLoading={demoLoading}
+        demoError={demoError}
+        onDismissDemoError={() => setDemoError(null)}
       />
     );
   }

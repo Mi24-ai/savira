@@ -3,6 +3,7 @@ import {
   Banknote,
   BarChart3,
   BrainCircuit,
+  CircleAlert,
   Droplets,
   FileSpreadsheet,
   Layers,
@@ -13,6 +14,7 @@ import {
   SearchCheck,
   ShieldCheck,
   TrendingDown,
+  X,
   Zap,
 } from 'lucide-react';
 import { Blobs } from './Blobs';
@@ -23,6 +25,8 @@ interface LandingPageProps {
   onGetStarted: () => void;
   onExploreDemo: () => void;
   demoLoading: boolean;
+  demoError: string | null;
+  onDismissDemoError: () => void;
 }
 
 const VALUES = [
@@ -43,7 +47,13 @@ const WORKFLOW_STEPS = [
   { step: '06', title: 'Resource Optimization', desc: 'Pantau realisasi biaya dan penurunan emisi CO₂e.' },
 ];
 
-export function LandingPage({ onGetStarted, onExploreDemo, demoLoading }: LandingPageProps) {
+export function LandingPage({
+  onGetStarted,
+  onExploreDemo,
+  demoLoading,
+  demoError,
+  onDismissDemoError,
+}: LandingPageProps) {
   return (
     <div className="min-h-screen bg-canvas text-ink">
       {/* Strict 3-zone top bar contract */}
@@ -482,6 +492,27 @@ export function LandingPage({ onGetStarted, onExploreDemo, demoLoading }: Landin
           </div>
         </section>
       </main>
+
+      {demoError && (
+        <div
+          role="alert"
+          className="fixed z-50 bottom-6 inset-x-4 sm:inset-x-0 sm:mx-auto sm:max-w-md bg-white border border-line rounded-2xl shadow-float p-4 flex items-start gap-3"
+        >
+          <CircleAlert className="w-5 h-5 text-danger shrink-0 mt-0.5" />
+          <div className="flex-1 text-sm">
+            <p className="font-semibold text-navy">Mode demo belum bisa dibuka</p>
+            <p className="mt-0.5 text-muted">{demoError}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onDismissDemoError}
+            aria-label="Tutup pesan"
+            className="p-1 text-muted hover:text-navy cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       <footer className="bg-navy py-10">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
