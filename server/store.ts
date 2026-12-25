@@ -38,7 +38,8 @@ export interface StoreData {
   resetTokens: ResetToken[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+// Di Vercel hanya /tmp yang bisa ditulis, dan isinya sementara.
+const DATA_DIR = process.env.VERCEL ? '/tmp/savira-data' : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.resolve(DATA_DIR, 'ecosynk-store.json');
 
 if (!STORE_PATH.startsWith(DATA_DIR + path.sep)) {
