@@ -211,7 +211,7 @@ export function DashboardOverview({
             <h2 className="font-display text-lg sm:text-xl font-bold">
               Halo, {data.user.name.split(' ')[0]}!{' '}
               {data.anomalies.length > 0
-                ? `Aku menemukan ${data.anomalies.length} hal yang perlu dicek.`
+                ? `Skormu ${kpis.efficiencyScore.overall}, tapi ada ${data.anomalies.length} lonjakan terbaru yang perlu dicek.`
                 : 'Pemakaian sumber dayamu terlihat normal.'}
             </h2>
             <p className="mt-1 text-sm text-ice/85">

@@ -244,7 +244,7 @@ export function createInitialDemoReports(): ReportRecord[] {
       title: 'Laporan Optimasi Sumber Daya Desember 2026 (Simulasi)',
       period: '30d',
       createdAt: '2026-12-22T08:30:00.000Z',
-      createdBy: 'Rina Kusuma',
+      createdBy: 'April',
       summaryCostIdr: 146850000,
       anomaliesCount: 7,
       recommendationsCount: 3,

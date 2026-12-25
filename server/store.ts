@@ -104,6 +104,9 @@ export function verifySessionToken(
   }
 }
 
+// Nama yang disapa di mode demo. Ganti di sini bila perlu.
+const DEMO_USER_NAME = 'April';
+
 function seedStore(): StoreData {
   const demoBusiness = createDemoBusiness();
   const demoPassword = crypto.randomBytes(24).toString('hex');
@@ -112,7 +115,7 @@ function seedStore(): StoreData {
   const demoUser: StoredUser = {
     id: DEMO_USER_ID,
     businessId: DEMO_BUSINESS_ID,
-    name: 'Rina Kusuma',
+    name: DEMO_USER_NAME,
     email: DEMO_EMAIL,
     role: 'Owner',
     passwordHash: hash,
@@ -140,6 +143,9 @@ export function getStore(): StoreData {
       const raw = fs.readFileSync(STORE_PATH, 'utf8');
       const parsed = JSON.parse(raw) as StoreData;
       if (parsed && Array.isArray(parsed.businesses) && Array.isArray(parsed.users)) {
+        // Data demo lama di disk ikut memakai nama terbaru.
+        const demoUser = parsed.users.find((u) => u.id === DEMO_USER_ID);
+        if (demoUser) demoUser.name = DEMO_USER_NAME;
         cachedStore = parsed;
         return cachedStore;
       }
